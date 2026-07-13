@@ -260,7 +260,7 @@ export default function Home() {
 
         <section className="section credentials-section">
           <div className="shell credentials-grid">
-            <div>
+            <div className="credentials-copy">
               <p className="eyebrow">Continuous learning</p>
               <h2>Management discipline, strengthened by modern AI fluency.</h2>
               <p>
@@ -269,12 +269,81 @@ export default function Home() {
                 business practice, supported by professional certifications.
               </p>
             </div>
-            <div className="credential-card credential-ai">
-              <Image src="/brand/perplexity-fellow.png" alt="Perplexity AI Business Fellowship" width={1200} height={628} />
-            </div>
-            <div className="certificate-stack" aria-label="Professional certificates">
-              <Image src="/brand/certificate-1.jpeg" alt="Professional certificate" width={1596} height={1200} />
-              <Image src="/brand/certificate-2.jpeg" alt="Professional certificate" width={1123} height={797} />
+
+            <div className="credentials-showcase">
+              <div className="certificate-stack" aria-label="TOCICO professional certificates">
+                <figure className="certificate-card">
+                  <a
+                    className="certificate-link"
+                    href="/brand/certificate-1.jpeg"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="View the full-size TOC Critical Chain Project Management Practitioner certificate"
+                  >
+                    <span className="certificate-frame">
+                      <Image
+                        src="/brand/certificate-1.jpeg"
+                        alt="TOCICO certificate for Vishesh Nargotra as a TOC Critical Chain Project Management Practitioner"
+                        width={1596}
+                        height={1200}
+                        sizes="(max-width: 720px) calc(100vw - 64px), (max-width: 1050px) calc((100vw - 82px) / 2), 390px"
+                      />
+                    </span>
+                    <figcaption className="certificate-caption">
+                      <span className="credential-kicker">TOCICO · Practitioner certification</span>
+                      <strong>Critical Chain Project Management Practitioner</strong>
+                      <span className="credential-meta">
+                        <span>Issued November 2, 2007</span>
+                        <span className="certificate-action">View full size <span aria-hidden="true">↗</span></span>
+                      </span>
+                    </figcaption>
+                  </a>
+                </figure>
+
+                <figure className="certificate-card">
+                  <a
+                    className="certificate-link"
+                    href="/brand/certificate-2.jpeg"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="View the full-size TOC Fundamentals certificate"
+                  >
+                    <span className="certificate-frame">
+                      <Image
+                        src="/brand/certificate-2.jpeg"
+                        alt="TOCICO certificate for Vishesh Nargotra in the TOC Fundamentals"
+                        width={1123}
+                        height={797}
+                        sizes="(max-width: 720px) calc(100vw - 64px), (max-width: 1050px) calc((100vw - 82px) / 2), 390px"
+                      />
+                    </span>
+                    <figcaption className="certificate-caption">
+                      <span className="credential-kicker">TOCICO · Professional certification</span>
+                      <strong>Certified in the TOC Fundamentals</strong>
+                      <span className="credential-meta">
+                        <span>Issued July 3, 2007</span>
+                        <span className="certificate-action">View full size <span aria-hidden="true">↗</span></span>
+                      </span>
+                    </figcaption>
+                  </a>
+                </figure>
+              </div>
+
+              <figure className="credential-card credential-ai">
+                <div className="credential-ai-image">
+                  <Image
+                    src="/brand/perplexity-fellow.png"
+                    alt="Perplexity AI Business Fellowship"
+                    width={1200}
+                    height={628}
+                    sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1050px) 58vw, 430px"
+                  />
+                </div>
+                <figcaption className="credential-ai-caption">
+                  <span className="credential-kicker">Perplexity · AI Business Fellowship</span>
+                  <strong>Continued development in AI-enabled business practice.</strong>
+                </figcaption>
+              </figure>
             </div>
           </div>
         </section>

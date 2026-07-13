@@ -11,10 +11,11 @@ export function SiteFooter() {
             <span className="brand-mark-wrap">
               <Image
                 className="brand-mark"
-                src="/brand/flying-saucer-mark.png"
+                src="/brand/flying-saucer-mark-transparent.png"
                 alt=""
-                width={250}
-                height={250}
+                width={238}
+                height={75}
+                sizes="74px"
               />
             </span>
             <span className="brand-name">

@@ -213,23 +213,22 @@ p {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
+  gap: 14px;
   width: fit-content;
 }
 
 .brand-mark-wrap {
-  display: grid;
-  width: 54px;
-  height: 42px;
-  place-items: center;
-  overflow: hidden;
+  display: block;
+  width: 74px;
+  height: 30px;
+  flex: 0 0 auto;
 }
 
 .brand-mark {
-  width: 68px;
+  width: 100%;
   max-width: none;
-  height: 68px;
-  object-fit: cover;
+  height: 100%;
+  object-fit: contain;
 }
 
 .brand-name {
@@ -928,39 +927,147 @@ p {
 .credentials-grid {
   display: grid;
   align-items: start;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 34px 80px;
+  grid-template-columns: minmax(300px, 0.78fr) minmax(0, 1.22fr);
+  gap: 80px;
 }
 
-.credentials-grid > div:first-child {
-  grid-row: span 2;
+.credentials-copy {
   padding-top: 24px;
 }
 
-.credential-card,
-.certificate-stack img {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--stone);
-}
-
-.credential-card img {
-  width: 100%;
-  height: auto;
+.credentials-showcase {
+  display: grid;
+  gap: 20px;
 }
 
 .certificate-stack {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.certificate-stack img {
+.certificate-card,
+.credential-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.certificate-card {
+  transition: border-color 180ms ease, box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.certificate-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(197, 164, 109, 0.72);
+  box-shadow: 0 20px 45px rgba(11, 22, 34, 0.1);
+}
+
+.certificate-card:focus-within {
+  outline: 3px solid rgba(197, 164, 109, 0.42);
+  outline-offset: 4px;
+}
+
+.certificate-link {
+  display: grid;
+  height: 100%;
+  grid-template-rows: auto 1fr;
+}
+
+.certificate-link:focus-visible {
+  outline: 0;
+}
+
+.certificate-frame {
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(145deg, #e9e5db, #f4f1ea);
+  padding: 14px;
+}
+
+.certificate-frame img {
   width: 100%;
-  aspect-ratio: 1.36;
-  object-fit: cover;
-  object-position: top;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid rgba(11, 22, 34, 0.08);
+  border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(11, 22, 34, 0.12);
+}
+
+.certificate-caption {
+  display: flex;
+  min-height: 188px;
+  flex-direction: column;
+  padding: 22px;
+}
+
+.credential-kicker {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--spruce);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.certificate-caption strong,
+.credential-ai-caption strong {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.credential-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 24px;
+  color: var(--slate);
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+.certificate-action {
+  color: var(--spruce);
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.credential-ai {
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: minmax(0, 1.2fr) minmax(210px, 0.8fr);
+}
+
+.credential-ai-image {
+  display: grid;
+  align-items: center;
+  background: #278792;
+}
+
+.credential-ai-image img {
+  width: 100%;
+  height: auto;
+}
+
+.credential-ai-caption {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--line);
+  background: var(--stone);
+  padding: 28px;
 }
 
 /* CTA and footer */
@@ -1534,8 +1641,8 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .credentials-grid > div:first-child {
-    grid-row: auto;
+  .credentials-copy {
+    max-width: 760px;
   }
 
   .footer-grid {
@@ -1575,10 +1682,18 @@ p {
 
   .header-inner {
     min-height: 70px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  .brand {
+    min-width: 0;
+    gap: 10px;
   }
 
   .brand-mark-wrap {
-    width: 46px;
+    width: 60px;
+    height: 24px;
   }
 
   .brand-name strong {
@@ -1727,6 +1842,19 @@ p {
 
   .certificate-stack {
     grid-template-columns: 1fr;
+  }
+
+  .certificate-caption {
+    min-height: 0;
+  }
+
+  .credential-ai {
+    grid-template-columns: 1fr;
+  }
+
+  .credential-ai-caption {
+    border-top: 1px solid var(--line);
+    border-left: 0;
   }
 
   .footer-grid > div:last-child {
