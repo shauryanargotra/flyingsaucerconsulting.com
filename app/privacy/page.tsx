@@ -29,10 +29,12 @@ export default function PrivacyPage() {
             </p>
             <h2>Contact inquiries</h2>
             <p>
-              The contact form prepares a message in your own email application.
-              Information is transmitted only when you choose to send that email.
-              We use inquiry information to respond to your request and discuss
-              potential services.
+              When you select Prepare email, your browser passes an encoded draft
+              to your chosen email application for review. That application may
+              process or save the draft under its own privacy practices. Nothing
+              is submitted to this website or a third-party form service. We
+              receive the information only if you choose to send the email, and
+              use it to respond to your request and discuss potential services.
             </p>
             <h2>Hosting data</h2>
             <p>

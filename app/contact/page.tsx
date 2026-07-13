@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ContactForm } from "@/components/ContactForm";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { company } from "@/lib/content";
@@ -53,58 +54,7 @@ export default function ContactPage() {
               </div>
             </aside>
 
-            <form
-              className="contact-form"
-              action={`mailto:${company.email}`}
-              method="post"
-              encType="text/plain"
-            >
-              <p className="eyebrow">Tell us what is stuck</p>
-              <h2>Outline the current constraint.</h2>
-              <div className="form-grid">
-                <div className="field">
-                  <label htmlFor="name">Name</label>
-                  <input id="name" name="Name" type="text" autoComplete="name" required />
-                </div>
-                <div className="field">
-                  <label htmlFor="email">Work email</label>
-                  <input id="email" name="Email" type="email" autoComplete="email" required />
-                </div>
-                <div className="field">
-                  <label htmlFor="company">Company</label>
-                  <input id="company" name="Company" type="text" autoComplete="organization" />
-                </div>
-                <div className="field">
-                  <label htmlFor="topic">Primary area</label>
-                  <select id="topic" name="Primary area" defaultValue="">
-                    <option value="" disabled>Select one</option>
-                    <option>Profit and growth</option>
-                    <option>Project delivery</option>
-                    <option>Leadership and transformation</option>
-                    <option>Service delivery</option>
-                    <option>Software solution</option>
-                    <option>Other</option>
-                  </select>
-                </div>
-                <div className="field field-full">
-                  <label htmlFor="challenge">What outcome is being constrained?</label>
-                  <textarea
-                    id="challenge"
-                    name="Challenge"
-                    placeholder="Briefly describe the current situation, the desired result, and what has already been tried."
-                    required
-                  />
-                </div>
-                <input type="hidden" name="Subject" value="New Flying Saucer Consulting inquiry" />
-                <div className="field-full">
-                  <button className="button" type="submit">Prepare email</button>
-                  <p className="form-note">
-                    This opens your email application so you can review the message
-                    before sending it. The website itself does not store your entry.
-                  </p>
-                </div>
-              </div>
-            </form>
+            <ContactForm recipient={company.email} />
           </div>
         </section>
       </main>

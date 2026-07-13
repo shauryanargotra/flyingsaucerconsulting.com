@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --ignore-pattern out --ignore-pattern .next",
-    "check": "npm run lint && npm run build"
+    "test:contact": "node --experimental-strip-types --test tests/contact-mailto.test.mjs",
+    "check": "npm run lint && npm run test:contact && npm run build"
   },
   "dependencies": {
     "next": "16.2.6",

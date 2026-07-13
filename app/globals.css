@@ -1491,6 +1491,11 @@ p {
   font-weight: 700;
 }
 
+.field label span {
+  color: var(--slate);
+  font-weight: 500;
+}
+
 .field input,
 .field textarea,
 .field select {
@@ -1518,6 +1523,27 @@ p {
 .form-note {
   margin: 18px 0 0;
   font-size: 0.73rem;
+}
+
+.form-status {
+  min-height: 1.4em;
+  margin: 12px 0 0;
+  color: var(--spruce);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.contact-noscript {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--stone);
+  padding: 20px;
+}
+
+.contact-noscript a {
+  border-bottom: 1px solid currentColor;
+  color: var(--spruce);
+  font-weight: 700;
 }
 
 .privacy-copy {
