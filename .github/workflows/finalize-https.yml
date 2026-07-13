@@ -1,0 +1,35 @@
+name: Finalize HTTPS
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  actions: write
+  contents: read
+  pages: write
+
+jobs:
+  enforce-https:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable HTTPS when the certificate is ready
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -u
+
+          if [ "$(gh api "repos/${REPOSITORY}/pages" --jq '.https_enforced')" = "true" ]; then
+            echo "HTTPS is already enforced."
+            gh api --method PUT "repos/${REPOSITORY}/actions/workflows/finalize-https.yml/disable" || true
+            exit 0
+          fi
+
+          if gh api --method PUT "repos/${REPOSITORY}/pages" -F https_enforced=true; then
+            echo "HTTPS enforcement is enabled."
+            gh api --method PUT "repos/${REPOSITORY}/actions/workflows/finalize-https.yml/disable" || true
+          else
+            echo "GitHub's certificate is still pending; the scheduled check will try again."
+          fi
